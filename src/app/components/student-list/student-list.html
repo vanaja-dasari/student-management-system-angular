@@ -1,0 +1,70 @@
+<section class="card">
+
+  <h2>Student List</h2>
+
+  @if (students.length === 0) {
+
+    <p class="empty">
+      No students found.
+    </p>
+
+  } @else {
+
+    <div class="table-container">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Full Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Age</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          @for (student of students; track student.id) {
+
+            <tr>
+
+              <td>{{ student.id }}</td>
+              <td>{{ student.fullName }}</td>
+              <td>{{ student.email }}</td>
+              <td>{{ student.course }}</td>
+              <td>{{ student.age }}</td>
+
+              <td>
+
+                <button
+                  type="button"
+                  class="edit"
+                  (click)="editStudent.emit(student)">
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  class="delete"
+                  (click)="deleteStudent.emit(student.id)">
+                  Delete
+                </button>
+
+              </td>
+
+            </tr>
+
+          }
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  }
+
+</section>

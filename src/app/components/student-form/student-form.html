@@ -1,0 +1,89 @@
+<section class="card">
+
+  <h2>{{ student ? 'Edit Student' : 'Add Student' }}</h2>
+
+  <form #studentForm="ngForm"
+        (ngSubmit)="submitForm(studentForm)">
+
+    <label>Full Name</label>
+
+    <input
+      type="text"
+      name="fullName"
+      [(ngModel)]="formData.fullName"
+      #nameField="ngModel"
+      required
+      minlength="2"
+      placeholder="Enter full name">
+
+    @if (nameField.invalid && nameField.touched) {
+      <small class="error">Enter at least 2 characters.</small>
+    }
+
+    <label>Email</label>
+
+    <input
+      type="email"
+      name="email"
+      [(ngModel)]="formData.email"
+      #emailField="ngModel"
+      required
+      email
+      placeholder="Enter email">
+
+    @if (emailField.invalid && emailField.touched) {
+      <small class="error">Enter a valid email.</small>
+    }
+
+    <label>Course</label>
+
+    <select
+      name="course"
+      [(ngModel)]="formData.course"
+      #courseField="ngModel"
+      required>
+
+      <option value="">Select Course</option>
+      <option value="Java">Java</option>
+      <option value="Python">Python</option>
+      <option value="Angular">Angular</option>
+      <option value="Data Engineering">Data Engineering</option>
+
+    </select>
+
+    @if (courseField.invalid && courseField.touched) {
+      <small class="error">Please select a course.</small>
+    }
+
+    <label>Age</label>
+
+    <input
+      type="number"
+      name="age"
+      [(ngModel)]="formData.age"
+      #ageField="ngModel"
+      required
+      min="16"
+      max="100">
+
+    @if (ageField.invalid && ageField.touched) {
+      <small class="error">Age must be between 16 and 100.</small>
+    }
+
+    <div class="button-group">
+
+      <button type="submit">
+        {{ student ? 'Update Student' : 'Add Student' }}
+      </button>
+
+      @if (student) {
+        <button type="button" class="secondary" (click)="cancel()">
+          Cancel
+        </button>
+      }
+
+    </div>
+
+  </form>
+
+</section>

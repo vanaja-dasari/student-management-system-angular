@@ -1,0 +1,50 @@
+<header>
+  <h1>Student Management System</h1>
+  <p>Angular Frontend Application</p>
+</header>
+
+<main>
+
+  <section class="dashboard">
+
+    <h2>Dashboard</h2>
+
+    <div class="count-card">
+      <h3>Total Students</h3>
+
+      <p>{{ studentService.students().length }}</p>
+    </div>
+
+  </section>
+
+  @if (message) {
+
+    <p class="message">{{ message }}</p>
+
+  }
+
+  <app-student-form
+    [student]="selectedStudent"
+    (saveStudent)="saveStudent($event)"
+    (cancelEdit)="selectedStudent = null">
+  </app-student-form>
+
+  <section class="card">
+
+    <h2>Search Students</h2>
+
+    <input
+  type="text"
+  placeholder="Search by name, email or course"
+  [ngModel]="searchText()"
+  (ngModelChange)="searchText.set($event)">
+
+  </section>
+
+  <app-student-list
+    [students]="filteredStudents()"
+    (editStudent)="editStudent($event)"
+    (deleteStudent)="deleteStudent($event)">
+  </app-student-list>
+
+</main>
