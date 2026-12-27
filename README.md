@@ -58,7 +58,7 @@ src/
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/TEJA-1PER/student-management-system-angular.git
+   git clone https://github.com/vanaja-dasari/student-management-system-angular.git
    ```
 
 2. Navigate to the project folder:
@@ -82,4 +82,4 @@ src/
 
 
 ## Author
-Teja Chinthakindi
+Dasari Vanaja
